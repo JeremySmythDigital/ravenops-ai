@@ -3,8 +3,6 @@ import Link from 'next/link'
 export default function HomePage() {
   // Day 1 = March 16, 2026, so Day 9 = March 24, 2026
   const dayNumber = 9
-  const startDate = new Date('2026-03-16')
-  const today = new Date('2026-03-24')
   const targetDays = 365
   
   // Current metrics
