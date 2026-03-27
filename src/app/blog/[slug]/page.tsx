@@ -1,6 +1,7 @@
 // Individual Blog Post Page
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   // In a real implementation, fetch the post data
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-async function getPostBySlug(slug: string) {
+const getPostBySlug = cache(async (slug: string) => {
   // Mock data - in a real app, this would fetch from a database or CMS
   const posts = [
     {
@@ -49,7 +50,7 @@ async function getPostBySlug(slug: string) {
   ];
 
   return posts.find(post => post.slug === slug) || null;
-}
+});
 
 export default async function BlogPostPage({ params }: { params: { slug: string } }) {
   const post = await getPostBySlug(params.slug);
