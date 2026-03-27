@@ -71,7 +71,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
 
         <div className="prose max-w-none mb-8">
           {/* In a real app, this would render markdown */}
-          <div dangerouslySetInnerHTML={{ __html: post.content.replace(/\n/g, '<br/>') }} />
+          <div className="whitespace-pre-wrap">{post.content}</div>
         </div>
 
         <footer className="border-t pt-4">
